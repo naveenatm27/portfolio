@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Projects</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>NAVEENA T M</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h1>Featured Projects</h1>
+    <p class="intro">A selection of my portfolio work that blends accessibility, healthcare intelligence, productivity, and secure systems.</p>
+
+    <div class="projects-grid">
+        <article class="project-card">
+            <h2>Smart Dyslexia Student Assistant</h2>
+            <p>An assistive web platform for dyslexic learners, with reading support, voice guidance, and personalized study recommendations.</p>
+            <p class="tech">React · Node.js · Express · MongoDB · Accessibility</p>
+            <div class="project-links">
+                <span class="project-status-inline">Status: Completed</span>
+                <a class="btn" href="#" data-target="details-dyslexia">Details</a>
+                <a class="btn open" href="dyslexia.html">Open</a>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <h2>Brain Tumour Detection using MRI Images</h2>
+            <p>A machine learning solution that analyzes MRI scans and identifies tumour presence using a convolutional neural network.</p>
+            <p class="tech">Python · TensorFlow · Keras · OpenCV · Data Science</p>
+            <div class="project-links">
+                <span class="project-status-inline">Status: Completed</span>
+                <a class="btn" href="#" data-target="details-brain">Details</a>
+                <a class="btn open" href="brain.html">Open</a>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <h2>Job Application Tracker</h2>
+            <p>A productivity app that keeps job applications organized, tracks statuses, deadlines, and interview notes for active job search management.</p>
+            <p class="tech">React · Node.js · Express · MongoDB · REST API</p>
+            <div class="project-links">
+                <span class="project-status-inline">Status: Completed</span>
+                <a class="btn" href="#" data-target="details-job">Details</a>
+                <a class="btn open" href="job.html">Open</a>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <h2>ATM Management System</h2>
+            <p>A secure banking simulation with PIN authentication, deposit/withdrawal workflow, balance inquiry, and transaction history tracking.</p>
+            <p class="tech">React · Node.js · Express.js · MongoDB</p>
+            <div class="project-links">
+                <span class="project-status-inline">Status: Completed</span>
+                <a class="btn" href="#" data-target="details-atm">Details</a>
+                <a class="btn open" href="atm.html">Open</a>
+            </div>
+        </article>
+    </div>
+
+    <div class="project-details">
+        <section id="details-dyslexia" class="detail-section">
+            <h2>Smart Dyslexia Student Assistant</h2>
+            <p>This accessibility-focused assistant provides dyslexic students with reading support, voice guidance, and custom learning paths. It includes a clean user interface, text-to-speech tools, and easy navigation for improved comprehension.</p>
+            <p>Role: Front-end and back-end development, accessibility implementation, and user experience design.</p>
+        </section>
+        <section id="details-brain" class="detail-section">
+            <h2>Brain Tumour Detection using MRI Images</h2>
+            <p>A machine learning model that analyzes MRI scans to detect tumours using TensorFlow and Keras. It classifies images, highlights suspicious regions, and helps demonstrate how AI can support early diagnosis.</p>
+            <p>Role: Data preprocessing, model training, evaluation, and visualization of results.</p>
+        </section>
+
+        <section id="details-job" class="detail-section">
+            <h2>Job Application Tracker</h2>
+            <p>This productivity tool helps job seekers track applications, interview dates, statuses, and notes. It offers a centralized dashboard for organizing applications and improving follow-up efficiency.</p>
+            <p>Role: Full-stack development with REST APIs, database management, and responsive UI design.</p>
+        </section>
+
+        <section id="details-atm" class="detail-section">
+            <h2>ATM Management System</h2>
+            <p>An ATM simulation with secure PIN login, deposit/withdrawal functions, balance checks, and transaction history. It demonstrates practical banking logic and safe user workflows.</p>
+            <p>Role: System design, backend logic, database integration, and transaction handling.</p>
+        </section>
+    </div>
+
+</div>
+
+<script>
+    const detailButtons = document.querySelectorAll('.project-links .btn[data-target]');
+    const detailSections = document.querySelectorAll('.project-details .detail-section');
+
+    function showDetails(targetId) {
+        detailSections.forEach(section => {
+            section.classList.toggle('active', section.id === targetId);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        detailSections.forEach(section => section.classList.remove('active'));
+    });
+
+    detailButtons.forEach(button => {
+        button.addEventListener('click', event => {
+            event.preventDefault();
+            const targetId = button.dataset.target;
+            showDetails(targetId);
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
